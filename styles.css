@@ -171,3 +171,44 @@ a:focus-visible {
 .btn-full {
   width: 100%;
 }
+/* 12. Flow screens */
+.step-label {
+  margin: 0 0 6px;
+  font-size: 0.85em;
+  font-weight: 700;
+  color: #005EB8;
+}
+
+.screen-heading {
+  margin: 0 0 10px;
+  font-size: 1.3em;
+}
+
+.flag-list {
+  margin: 0 0 18px;
+  padding-left: 22px;
+  line-height: 1.4;
+}
+
+.btn-danger {
+  background-color: #D5281B;
+}
+
+.btn-danger:hover {
+  background-color: #AA1E13;
+}
+
+.btn-stack {
+  margin-bottom: 12px;
+}
+
+.btn-link {
+  width: 100%;
+  border: none;
+  text-decoration: underline;
+}
+
+.urgent-status {
+  color: #D5281B;
+  font-weight: 700;
+}

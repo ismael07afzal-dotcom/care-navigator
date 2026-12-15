@@ -1,7 +1,7 @@
 * {
   box-sizing: border-box;
 }
-
+ 
 /* 1. Base page typography and colours */
 body {
   margin: 0;
@@ -11,11 +11,11 @@ body {
   color: #212B32;
   background-color: #F0F4F5;
 }
-
+ 
 body.large-text {
   font-size: 23px;
 }
-
+ 
 /* 2. Sticky header and inner layout */
 .site-header {
   position: sticky;
@@ -25,7 +25,7 @@ body.large-text {
   color: #FFFFFF;
   padding: 16px;
 }
-
+ 
 .header-inner {
   max-width: 480px;
   margin: 0 auto;
@@ -34,13 +34,13 @@ body.large-text {
   align-items: center;
   gap: 12px;
 }
-
+ 
 .app-title {
   margin: 0;
   font-size: 1.25em;
   color: #FFFFFF;
 }
-
+ 
 /* 3. Always-visible 999 emergency button */
 .btn-999 {
   display: inline-flex;
@@ -55,18 +55,18 @@ body.large-text {
   text-decoration: none;
   white-space: nowrap;
 }
-
+ 
 .btn-999:hover {
   background-color: #AA1E13;
 }
-
+ 
 /* 4. Centred main container */
 .main-content {
   max-width: 480px;
   margin: 0 auto;
   padding: 24px;
 }
-
+ 
 /* 5. Card */
 .start-card {
   background-color: #FFFFFF;
@@ -74,12 +74,12 @@ body.large-text {
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(33, 43, 50, 0.12);
 }
-
+ 
 .reassuring-copy {
   margin-top: 0;
   margin-bottom: 20px;
 }
-
+ 
 /* 6. Primary action button */
 .btn-primary {
   display: block;
@@ -94,23 +94,23 @@ body.large-text {
   border-radius: 8px;
   cursor: pointer;
 }
-
+ 
 .btn-primary:hover {
   background-color: #003087;
 }
-
+ 
 .btn-danger {
   background-color: #D5281B;
 }
-
+ 
 .btn-danger:hover {
   background-color: #AA1E13;
 }
-
+ 
 .btn-stack {
   margin-bottom: 12px;
 }
-
+ 
 /* 7. Utility controls & secondary buttons */
 .utility-controls {
   display: grid;
@@ -118,7 +118,7 @@ body.large-text {
   gap: 12px;
   margin-top: 16px;
 }
-
+ 
 .btn-secondary {
   min-height: 48px;
   padding: 10px 12px;
@@ -130,15 +130,15 @@ body.large-text {
   border-radius: 8px;
   cursor: pointer;
 }
-
+ 
 .btn-secondary[aria-pressed="true"] {
   background-color: #E8F1FA;
 }
-
+ 
 .btn-full {
   width: 100%;
 }
-
+ 
 .btn-back {
   display: block;
   width: 100%;
@@ -152,7 +152,7 @@ body.large-text {
   text-decoration: underline;
   cursor: pointer;
 }
-
+ 
 .status-note {
   margin-top: 14px;
   margin-bottom: 0;
@@ -160,7 +160,7 @@ body.large-text {
   color: #003087;
   min-height: 1.4em;
 }
-
+ 
 /* 8. High-visibility keyboard focus (WCAG 1.4.11 / 2.4.7) */
 button:focus-visible,
 a:focus-visible {
@@ -168,7 +168,7 @@ a:focus-visible {
   outline-offset: 0;
   box-shadow: 0 0 0 6px #212B32;
 }
-
+ 
 /* 9. Screen-reader-only helper */
 .visually-hidden {
   position: absolute;
@@ -178,7 +178,7 @@ a:focus-visible {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
-
+ 
 /* 10. Footer disclaimer */
 .site-footer {
   max-width: 480px;
@@ -188,7 +188,7 @@ a:focus-visible {
   font-size: 0.85em;
   text-align: center;
 }
-
+ 
 /* 11. Flow screen text */
 .step-label {
   margin: 0 0 6px;
@@ -196,44 +196,44 @@ a:focus-visible {
   font-weight: 700;
   color: #005EB8;
 }
-
+ 
 .screen-heading {
   margin: 0 0 10px;
   font-size: 1.3em;
 }
-
+ 
 .screen-intro {
   margin: 0 0 10px;
 }
-
+ 
 /* 12. Red-flag and emergency screens */
 .redflag-list {
   margin: 0 0 18px;
   padding-left: 22px;
   line-height: 1.4;
 }
-
+ 
 .urgent-card {
   border: 3px solid #D5281B;
 }
-
+ 
 .urgent-heading {
   margin-top: 0;
   color: #D5281B;
 }
-
+ 
 .urgent-status {
   color: #D5281B;
   font-weight: 700;
 }
-
+ 
 /* 13. Problem area tiles (Screen 3) */
 .area-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
 }
-
+ 
 .area-tile {
   display: flex;
   flex-direction: column;
@@ -251,27 +251,27 @@ a:focus-visible {
   text-align: center;
   cursor: pointer;
 }
-
+ 
 .area-tile:hover {
   background: #E8F1FA;
 }
-
+ 
 .area-tile--wide {
   grid-column: 1 / -1;
 }
-
+ 
 .tile-emoji {
   font-size: 1.8em;
   line-height: 1;
 }
-
+ 
 /* 14. Severity options (Screen 4) */
 .severity-list {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
-
+ 
 .severity-btn {
   display: flex;
   flex-direction: column;
@@ -286,142 +286,131 @@ a:focus-visible {
   text-align: left;
   cursor: pointer;
 }
-
+ 
 .severity-btn:hover {
   background: #E8F1FA;
 }
-
+ 
 .severity-title {
   font-size: 1.1em;
   font-weight: 700;
   color: #005EB8;
 }
-
+ 
 .severity-desc {
   font-size: 0.95em;
 }
-/* Screen 5: Green-bordered recommendation card */
+ 
+/* 15. Recommendation (Screen 5) */
 .rec-card {
-  background-color: #F2F9F4;
   border: 3px solid #007F3B;
-  border-radius: 12px;
-  padding: 20px;
-  margin-bottom: 18px;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 20px;
 }
-
+ 
 .rec-service {
-  margin: 0 0 10px;
-  font-size: 1.45em;
-  color: #005A2B;
+  margin: 0 0 8px;
+  font-size: 1.35em;
+  color: #212B32;
 }
-
+ 
 .rec-extra {
   margin: 0 0 12px;
-  padding: 10px 12px;
-  background-color: #FFFFFF;
-  border-left: 4px solid #005EB8;
   font-weight: 700;
-  color: #003087;
+  color: #212B32;
 }
-
+ 
 .why-box {
-  margin: 0 0 16px;
-  padding-top: 10px;
-  border-top: 1px solid #B7D8C5;
+  background: #F0F4F5;
+  border-left: 4px solid #005EB8;
+  padding: 10px 14px;
+  margin-bottom: 16px;
 }
-
+ 
 .why-title {
   margin: 0 0 4px;
-  font-size: 17px;
   font-weight: 700;
-  color: #212B32;
 }
-
+ 
 .why-text {
   margin: 0;
-  font-size: 18px;
 }
-
-/* Local service cards */
+ 
+/* 16. Service cards */
 .services-heading {
-  margin: 0 0 12px;
-  font-size: 1.15em;
-  color: #212B32;
+  margin: 0 0 10px;
+  font-size: 1.1em;
 }
-
+ 
 .service-list {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  margin-bottom: 18px;
 }
-
+ 
 .service-item {
-  background-color: #FFFFFF;
-  border: 2px solid #4C6272;
-  border-radius: 10px;
-  padding: 14px 16px;
+  border: 1px solid #AEB7BD;
+  border-radius: 8px;
+  padding: 14px;
 }
-
+ 
 .service-name {
   margin: 0 0 8px;
-  font-size: 19px;
-  font-weight: 700;
-  color: #003087;
+  font-size: 1em;
 }
-
+ 
 .service-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   margin-bottom: 12px;
-  font-size: 16px;
+  font-size: 0.85em;
 }
-
+ 
+.badge {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+ 
 .badge-open {
-  display: inline-block;
-  padding: 3px 10px;
-  background-color: #007F3B;
+  background: #007F3B;
   color: #FFFFFF;
-  font-weight: 700;
-  border-radius: 6px;
 }
-
+ 
 .badge-free {
-  font-weight: 700;
-  color: #212B32;
+  background: #E8F1FA;
+  color: #003087;
 }
-
+ 
 .badge-dist {
   color: #4C6272;
 }
-
+ 
 .service-actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
 }
-
+ 
 .btn-small {
   min-height: 48px;
-  padding: 8px 12px;
-  background-color: #FFFFFF;
+  background: #FFFFFF;
   border: 2px solid #005EB8;
-  color: #005EB8;
-  font-size: 17px;
-  font-weight: 700;
   border-radius: 8px;
+  color: #005EB8;
+  font-size: 0.9em;
+  font-weight: 700;
   cursor: pointer;
 }
-
+ 
 .btn-small:hover {
-  background-color: #E8F1FA;
+  background: #E8F1FA;
 }
-
+ 
 .nav-row {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 8px;
+  margin-top: 20px;
 }
+ 

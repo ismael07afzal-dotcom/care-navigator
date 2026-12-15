@@ -212,3 +212,150 @@ a:focus-visible {
   color: #D5281B;
   font-weight: 700;
 }
+/* Step progress label & screen headings */
+.step-label {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #005EB8;
+}
+
+.screen-heading {
+  margin: 0 0 12px;
+  font-size: 1.3em;
+}
+
+.screen-intro {
+  margin: 0 0 16px;
+}
+
+.redflag-list {
+  margin: 0 0 20px;
+  padding-left: 22px;
+  line-height: 1.45;
+}
+
+/* Screen 3: 2-column symptom area tile grid */
+.area-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.area-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 96px;
+  padding: 14px 10px;
+  background-color: #FFFFFF;
+  border: 2px solid #4C6272;
+  border-radius: 10px;
+  color: #212B32;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  gap: 6px;
+}
+
+.area-tile:hover {
+  background-color: #E8F1FA;
+  border-color: #005EB8;
+}
+
+.area-tile--wide {
+  grid-column: span 2;
+  min-height: 68px;
+  flex-direction: row;
+  gap: 10px;
+}
+
+.tile-emoji {
+  font-size: 28px;
+  line-height: 1;
+}
+
+/* Screen 4: Severity option cards (nothing pre-selected) */
+.severity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.severity-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  width: 100%;
+  min-height: 64px;
+  padding: 14px 16px;
+  background-color: #FFFFFF;
+  border: 2px solid #4C6272;
+  border-radius: 10px;
+  color: #212B32;
+  cursor: pointer;
+  gap: 4px;
+}
+
+.severity-btn:hover {
+  background-color: #E8F1FA;
+  border-color: #005EB8;
+}
+
+.severity-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #003087;
+}
+
+.severity-desc {
+  font-size: 17px;
+  font-weight: 400;
+  color: #212B32;
+}
+
+/* Urgent & utility button modifiers */
+.btn-danger {
+  background-color: #D5281B;
+  margin-bottom: 12px;
+}
+
+.btn-danger:hover {
+  background-color: #AA1E13;
+}
+
+.btn-stack {
+  margin-bottom: 12px;
+}
+
+.btn-back {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 4px;
+  background: transparent;
+  border: none;
+  color: #005EB8;
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.urgent-card {
+  border: 3px solid #D5281B;
+}
+
+.urgent-heading {
+  margin-top: 0;
+  color: #D5281B;
+}
+
+.urgent-status {
+  color: #D5281B;
+  font-weight: 700;
+}

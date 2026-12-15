@@ -1,1 +1,160 @@
+* {
+  box-sizing: border-box;
+}
 
+/* 1. Base page typography and colours */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  font-size: 19px;
+  line-height: 1.5;
+  color: #212B32;
+  background-color: #F0F4F5;
+}
+
+body.large-text {
+  font-size: 23px;
+}
+
+/* 2. Sticky header and inner layout */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: #005EB8;
+  color: #FFFFFF;
+  padding: 16px;
+}
+
+.header-inner {
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.app-title {
+  margin: 0;
+  font-size: 1.25em;
+  color: #FFFFFF;
+}
+
+/* 3. Always-visible 999 emergency button */
+.btn-999 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 10px 16px;
+  background-color: #D5281B;
+  color: #FFFFFF;
+  font-weight: 700;
+  border-radius: 8px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-999:hover {
+  background-color: #AA1E13;
+}
+
+/* 4. Centred main container */
+.main-content {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* 5. Start screen card */
+.start-card {
+  background-color: #FFFFFF;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(33, 43, 50, 0.12);
+}
+
+.reassuring-copy {
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+/* 6. Primary action button */
+.btn-primary {
+  display: block;
+  width: 100%;
+  min-height: 56px;
+  padding: 14px 20px;
+  background-color: #005EB8;
+  color: #FFFFFF;
+  font-size: 1.15em;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background-color: #003087;
+}
+
+/* 7. Utility controls grid & secondary buttons */
+.utility-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.btn-secondary {
+  min-height: 48px;
+  padding: 10px 12px;
+  background-color: #FFFFFF;
+  border: 2px solid #005EB8;
+  color: #005EB8;
+  font-size: 0.95em;
+  font-weight: 700;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-secondary[aria-pressed="true"] {
+  background-color: #E8F1FA;
+}
+
+.status-note {
+  margin-top: 14px;
+  margin-bottom: 0;
+  font-size: 0.85em;
+  color: #003087;
+  min-height: 1.4em;
+}
+
+/* 8. High-visibility keyboard focus indicator (WCAG 1.4.11) */
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #FFEB3B;
+  outline-offset: 0;
+  box-shadow: 0 0 0 6px #212B32;
+}
+
+/* 9. Screen-reader-only helper */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* 10. Footer disclaimer */
+.site-footer {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 24px 24px;
+  color: #4C6272;
+  font-size: 0.85em;
+  text-align: center;
+}

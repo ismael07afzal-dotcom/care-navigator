@@ -67,7 +67,7 @@ body.large-text {
   padding: 24px;
 }
 
-/* 5. Start screen card */
+/* 5. Card */
 .start-card {
   background-color: #FFFFFF;
   padding: 24px;
@@ -99,7 +99,19 @@ body.large-text {
   background-color: #003087;
 }
 
-/* 7. Utility controls grid & secondary buttons */
+.btn-danger {
+  background-color: #D5281B;
+}
+
+.btn-danger:hover {
+  background-color: #AA1E13;
+}
+
+.btn-stack {
+  margin-bottom: 12px;
+}
+
+/* 7. Utility controls & secondary buttons */
 .utility-controls {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -123,6 +135,24 @@ body.large-text {
   background-color: #E8F1FA;
 }
 
+.btn-full {
+  width: 100%;
+}
+
+.btn-back {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 12px;
+  background: none;
+  border: none;
+  color: #005EB8;
+  font-size: 1em;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 .status-note {
   margin-top: 14px;
   margin-bottom: 0;
@@ -131,7 +161,7 @@ body.large-text {
   min-height: 1.4em;
 }
 
-/* 8. High-visibility keyboard focus indicator (WCAG 1.4.11) */
+/* 8. High-visibility keyboard focus (WCAG 1.4.11 / 2.4.7) */
 button:focus-visible,
 a:focus-visible {
   outline: 3px solid #FFEB3B;
@@ -158,20 +188,8 @@ a:focus-visible {
   font-size: 0.85em;
   text-align: center;
 }
-/* 11. Emergency card */
-.card-emergency {
-  border: 3px solid #D5281B;
-}
 
-.card-emergency h2 {
-  margin-top: 0;
-  color: #D5281B;
-}
-
-.btn-full {
-  width: 100%;
-}
-/* 12. Flow screens */
+/* 11. Flow screen text */
 .step-label {
   margin: 0 0 6px;
   font-size: 0.85em;
@@ -184,166 +202,15 @@ a:focus-visible {
   font-size: 1.3em;
 }
 
-.flag-list {
+.screen-intro {
+  margin: 0 0 10px;
+}
+
+/* 12. Red-flag and emergency screens */
+.redflag-list {
   margin: 0 0 18px;
   padding-left: 22px;
   line-height: 1.4;
-}
-
-.btn-danger {
-  background-color: #D5281B;
-}
-
-.btn-danger:hover {
-  background-color: #AA1E13;
-}
-
-.btn-stack {
-  margin-bottom: 12px;
-}
-
-.btn-link {
-  width: 100%;
-  border: none;
-  text-decoration: underline;
-}
-
-.urgent-status {
-  color: #D5281B;
-  font-weight: 700;
-}
-/* Step progress label & screen headings */
-.step-label {
-  margin: 0 0 6px;
-  font-size: 16px;
-  font-weight: 700;
-  color: #005EB8;
-}
-
-.screen-heading {
-  margin: 0 0 12px;
-  font-size: 1.3em;
-}
-
-.screen-intro {
-  margin: 0 0 16px;
-}
-
-.redflag-list {
-  margin: 0 0 20px;
-  padding-left: 22px;
-  line-height: 1.45;
-}
-
-/* Screen 3: 2-column symptom area tile grid */
-.area-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-bottom: 16px;
-}
-
-.area-tile {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  min-height: 96px;
-  padding: 14px 10px;
-  background-color: #FFFFFF;
-  border: 2px solid #4C6272;
-  border-radius: 10px;
-  color: #212B32;
-  font-size: 18px;
-  font-weight: 700;
-  cursor: pointer;
-  gap: 6px;
-}
-
-.area-tile:hover {
-  background-color: #E8F1FA;
-  border-color: #005EB8;
-}
-
-.area-tile--wide {
-  grid-column: span 2;
-  min-height: 68px;
-  flex-direction: row;
-  gap: 10px;
-}
-
-.tile-emoji {
-  font-size: 28px;
-  line-height: 1;
-}
-
-/* Screen 4: Severity option cards (nothing pre-selected) */
-.severity-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-bottom: 16px;
-}
-
-.severity-btn {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  width: 100%;
-  min-height: 64px;
-  padding: 14px 16px;
-  background-color: #FFFFFF;
-  border: 2px solid #4C6272;
-  border-radius: 10px;
-  color: #212B32;
-  cursor: pointer;
-  gap: 4px;
-}
-
-.severity-btn:hover {
-  background-color: #E8F1FA;
-  border-color: #005EB8;
-}
-
-.severity-title {
-  font-size: 20px;
-  font-weight: 700;
-  color: #003087;
-}
-
-.severity-desc {
-  font-size: 17px;
-  font-weight: 400;
-  color: #212B32;
-}
-
-/* Urgent & utility button modifiers */
-.btn-danger {
-  background-color: #D5281B;
-  margin-bottom: 12px;
-}
-
-.btn-danger:hover {
-  background-color: #AA1E13;
-}
-
-.btn-stack {
-  margin-bottom: 12px;
-}
-
-.btn-back {
-  width: 100%;
-  min-height: 48px;
-  margin-top: 4px;
-  background: transparent;
-  border: none;
-  color: #005EB8;
-  font-size: 18px;
-  font-weight: 700;
-  text-decoration: underline;
-  cursor: pointer;
 }
 
 .urgent-card {
@@ -358,4 +225,78 @@ a:focus-visible {
 .urgent-status {
   color: #D5281B;
   font-weight: 700;
+}
+
+/* 13. Problem area tiles (Screen 3) */
+.area-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.area-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 96px;
+  padding: 12px;
+  background: #FFFFFF;
+  border: 2px solid #005EB8;
+  border-radius: 8px;
+  color: #212B32;
+  font-size: 0.95em;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+}
+
+.area-tile:hover {
+  background: #E8F1FA;
+}
+
+.area-tile--wide {
+  grid-column: 1 / -1;
+}
+
+.tile-emoji {
+  font-size: 1.8em;
+  line-height: 1;
+}
+
+/* 14. Severity options (Screen 4) */
+.severity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.severity-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  min-height: 72px;
+  padding: 14px 16px;
+  background: #FFFFFF;
+  border: 2px solid #005EB8;
+  border-radius: 8px;
+  color: #212B32;
+  text-align: left;
+  cursor: pointer;
+}
+
+.severity-btn:hover {
+  background: #E8F1FA;
+}
+
+.severity-title {
+  font-size: 1.1em;
+  font-weight: 700;
+  color: #005EB8;
+}
+
+.severity-desc {
+  font-size: 0.95em;
 }

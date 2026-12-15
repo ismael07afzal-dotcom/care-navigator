@@ -413,4 +413,79 @@ a:focus-visible {
 .nav-row {
   margin-top: 20px;
 }
- 
+ /* Screen 6a: GDPR Consent summary box */
+.consent-summary {
+  background-color: #F4F8FB;
+  border: 2px solid #4C6272;
+  border-radius: 10px;
+  padding: 16px;
+  margin: 0 0 16px;
+  list-style: none;
+}
+
+.consent-summary li {
+  padding: 6px 0;
+  border-bottom: 1px solid #D8E2E8;
+  font-size: 18px;
+}
+
+.consent-summary li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.consent-summary li:first-child {
+  padding-top: 0;
+}
+
+/* Screen 6b: Confirmation & safety net */
+.confirm-card {
+  background-color: #F2F9F4;
+  border: 3px solid #007F3B;
+}
+
+.confirm-heading {
+  margin: 0 0 12px;
+  font-size: 1.4em;
+  color: #005A2B;
+}
+
+.wait-badge {
+  display: inline-block;
+  padding: 8px 12px;
+  margin: 0 0 14px;
+  background-color: #FFFFFF;
+  border: 2px solid #007F3B;
+  border-radius: 8px;
+  font-weight: 700;
+  color: #005A2B;
+}
+
+.tips-box {
+  background-color: #FFFFFF;
+  border-left: 4px solid #005EB8;
+  padding: 12px 16px;
+  margin: 16px 0;
+}
+
+.tips-title {
+  margin: 0 0 6px;
+  font-weight: 700;
+  color: #003087;
+}
+
+.tips-list {
+  margin: 0;
+  padding-left: 20px;
+  line-height: 1.45;
+}
+
+.safety-net {
+  margin: 16px 0 20px;
+  padding: 12px 14px;
+  background-color: #FDF2F2;
+  border: 2px solid #D5281B;
+  border-radius: 8px;
+  color: #AA1E13;
+  font-weight: 700;
+}

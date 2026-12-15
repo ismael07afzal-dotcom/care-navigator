@@ -158,3 +158,16 @@ a:focus-visible {
   font-size: 0.85em;
   text-align: center;
 }
+/* 11. Emergency card */
+.card-emergency {
+  border: 3px solid #D5281B;
+}
+
+.card-emergency h2 {
+  margin-top: 0;
+  color: #D5281B;
+}
+
+.btn-full {
+  width: 100%;
+}

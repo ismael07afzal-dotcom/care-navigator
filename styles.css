@@ -300,3 +300,128 @@ a:focus-visible {
 .severity-desc {
   font-size: 0.95em;
 }
+/* Screen 5: Green-bordered recommendation card */
+.rec-card {
+  background-color: #F2F9F4;
+  border: 3px solid #007F3B;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 18px;
+}
+
+.rec-service {
+  margin: 0 0 10px;
+  font-size: 1.45em;
+  color: #005A2B;
+}
+
+.rec-extra {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  background-color: #FFFFFF;
+  border-left: 4px solid #005EB8;
+  font-weight: 700;
+  color: #003087;
+}
+
+.why-box {
+  margin: 0 0 16px;
+  padding-top: 10px;
+  border-top: 1px solid #B7D8C5;
+}
+
+.why-title {
+  margin: 0 0 4px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #212B32;
+}
+
+.why-text {
+  margin: 0;
+  font-size: 18px;
+}
+
+/* Local service cards */
+.services-heading {
+  margin: 0 0 12px;
+  font-size: 1.15em;
+  color: #212B32;
+}
+
+.service-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.service-item {
+  background-color: #FFFFFF;
+  border: 2px solid #4C6272;
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.service-name {
+  margin: 0 0 8px;
+  font-size: 19px;
+  font-weight: 700;
+  color: #003087;
+}
+
+.service-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 16px;
+}
+
+.badge-open {
+  display: inline-block;
+  padding: 3px 10px;
+  background-color: #007F3B;
+  color: #FFFFFF;
+  font-weight: 700;
+  border-radius: 6px;
+}
+
+.badge-free {
+  font-weight: 700;
+  color: #212B32;
+}
+
+.badge-dist {
+  color: #4C6272;
+}
+
+.service-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.btn-small {
+  min-height: 48px;
+  padding: 8px 12px;
+  background-color: #FFFFFF;
+  border: 2px solid #005EB8;
+  color: #005EB8;
+  font-size: 17px;
+  font-weight: 700;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-small:hover {
+  background-color: #E8F1FA;
+}
+
+.nav-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}

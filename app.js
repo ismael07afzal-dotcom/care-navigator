@@ -1,6 +1,23 @@
 // Triage state saved across steps
 const triage = { area: null, severity: null };
  
+// Readable labels for UI and GDPR consent summary
+const AREA_LABELS = {
+  tummy: "Tummy",
+  head: "Head",
+  "back-joints": "Back or joints",
+  "skin-rash": "Skin or rash",
+  "cough-throat": "Cough, cold or throat",
+  "mental-health": "Feeling low or anxious",
+  other: "Something else or not sure"
+};
+ 
+const SEVERITY_LABELS = {
+  mild: "Mild",
+  moderate: "Moderate",
+  severe: "Severe"
+};
+ 
 const appEl = document.getElementById("app");
 const homeHTML = appEl.innerHTML;
 const btn999 = document.getElementById("btn-999") || document.querySelector(".btn-999");
@@ -8,23 +25,23 @@ const btn999 = document.getElementById("btn-999") || document.querySelector(".bt
 // Sample local services (fictional names: prototype data only)
 const sampleServices = {
   "111-callback": [
-    { name: "NHS 111 Urgent Clinical Callback", distance: "Phone callback", note: "Free on NHS" },
+    { name: "NHS 111 Urgent Clinical Callback", phoneOnly: true, distance: "Phone callback", note: "Free on NHS" },
     { name: "Kingston Urgent Treatment Centre", distance: "0.8 miles", note: "Free on NHS" }
   ],
   "mental-health": [
-    { name: "NHS 111 Mental Health Service (Option 2)", distance: "24/7 phone line", note: "Free on NHS" },
+    { name: "NHS 111 Mental Health Service (Option 2)", phoneOnly: true, distance: "24/7 phone line", note: "Free on NHS" },
     { name: "Local Mental Health Crisis Cafe", distance: "0.6 miles", note: "Free on NHS" }
   ],
   gp: [
     { name: "Riverside GP Practice", distance: "0.5 miles", note: "Free on NHS" },
-    { name: "NHS 111 Out-of-Hours GP Service", distance: "Phone triage", note: "Free on NHS" }
+    { name: "NHS 111 Out-of-Hours GP Service", phoneOnly: true, distance: "Phone triage", note: "Free on NHS" }
   ],
   pharmacy: [
     { name: "High Street Pharmacy", distance: "0.4 miles", note: "Free advice" },
     { name: "Market Place Pharmacy", distance: "0.7 miles", note: "Free advice" }
   ],
   "111-general": [
-    { name: "NHS 111 Online & Phone Triage", distance: "24/7 support", note: "Free on NHS" },
+    { name: "NHS 111 Online & Phone Triage", phoneOnly: true, distance: "24/7 support", note: "Free on NHS" },
     { name: "Kingston Urgent Treatment Centre", distance: "0.8 miles", note: "Free on NHS" }
   ]
 };
@@ -47,6 +64,7 @@ function getRecommendation(area, severity) {
   if (area === "mental-health") {
     return {
       category: "mental-health",
+      isCallback: false,
       service: "NHS 111, option 2 (mental health)",
       extra: severity === "severe"
         ? "Need to talk right now? Call Samaritans on 116 123 (free, 24/7)."
@@ -60,6 +78,7 @@ function getRecommendation(area, severity) {
   if (area === "other") {
     return {
       category: "111-general",
+      isCallback: true,
       service: "NHS 111",
       extra: null,
       reason: "Because you are not sure where the problem fits, NHS 111 can ask a few quick questions and guide you safely.",
@@ -71,6 +90,7 @@ function getRecommendation(area, severity) {
   if (severity === "severe") {
     return {
       category: "111-callback",
+      isCallback: true,
       service: "NHS 111 callback",
       extra: null,
       reason: `You said your ${label} is severe. NHS 111 can call you back and tell you what to do.`,
@@ -82,10 +102,11 @@ function getRecommendation(area, severity) {
   if (severity === "moderate") {
     return {
       category: "gp",
+      isCallback: false,
       service: "GP same-day appointment",
       extra: "If your GP is closed, use NHS 111.",
       reason: `You said your ${label} is stopping you doing some things. A GP can check you today.`,
-      actionLabel: "Ask for a GP appointment"
+      actionLabel: "Save GP appointment details"
     };
   }
  
@@ -93,20 +114,29 @@ function getRecommendation(area, severity) {
   if (area === "head" || area === "back-joints") {
     return {
       category: "pharmacy",
+      isCallback: false,
       service: "Pharmacy or self-care advice",
       extra: null,
       reason: `You said your ${label} is mild. A pharmacist can suggest safe pain relief and self-care tips without an appointment.`,
-      actionLabel: "Find a pharmacy"
+      actionLabel: "Save pharmacy details"
     };
   }
  
   return {
     category: "pharmacy",
+    isCallback: false,
     service: "Pharmacy",
     extra: null,
     reason: `You said your ${label} is mild. A pharmacist can give quick advice in a private room, with no appointment needed.`,
-    actionLabel: "Find a pharmacy"
+    actionLabel: "Save pharmacy details"
   };
+}
+ 
+// Reset helper
+function resetAndGoHome() {
+  triage.area = null;
+  triage.severity = null;
+  showScreen(homeHTML);
 }
  
 // Screen 2: Red-flag safety check HTML
@@ -251,9 +281,9 @@ function openRecommendationScreen() {
         <span class="badge badge-free">${srv.note}</span>
         <span class="badge-dist">${srv.distance}</span>
       </div>
-      <div class="service-actions">
+      <div class="service-actions ${srv.phoneOnly ? "service-actions--single" : ""}">
         <button type="button" class="btn-small btn-sim-call" data-service="${srv.name}">Call</button>
-        <button type="button" class="btn-small btn-sim-dir" data-service="${srv.name}">Directions</button>
+        ${srv.phoneOnly ? "" : `<button type="button" class="btn-small btn-sim-dir" data-service="${srv.name}">Directions</button>`}
       </div>
     </article>
   `).join("");
@@ -289,7 +319,11 @@ function openRecommendationScreen() {
  
   // Primary action (Screen 6: consent & confirmation comes next)
   document.getElementById("btn-rec-primary").addEventListener("click", () => {
-    liveStatus.textContent = `Selected: ${rec.actionLabel}. (Consent step next)`;
+    if (rec.isCallback) {
+      openConsentScreen();
+    } else {
+      openSimpleConfirmationScreen(rec);
+    }
   });
  
   // Simulated Call & Directions buttons
@@ -306,13 +340,109 @@ function openRecommendationScreen() {
   });
  
   // Start again (clears triage state and returns home)
-  document.getElementById("btn-start-again").addEventListener("click", () => {
-    triage.area = null;
-    triage.severity = null;
-    showScreen(homeHTML);
-  });
+  document.getElementById("btn-start-again").addEventListener("click", resetAndGoHome);
  
   document.getElementById("btn-rec-back").addEventListener("click", openSeverityScreen);
+}
+ 
+// Screen 6a: Informed consent (GDPR) before sharing answers
+function openConsentScreen() {
+  const readableArea = AREA_LABELS[triage.area] || "Not specified";
+  const readableSeverity = SEVERITY_LABELS[triage.severity] || "Not specified";
+ 
+  showScreen(`
+    <section class="start-card" aria-labelledby="consent-heading">
+      <h2 id="consent-heading" class="screen-heading">Share your answers?</h2>
+      <p class="screen-intro">Here is what will be shared:</p>
+      <ul class="consent-summary">
+        <li><strong>Safety check:</strong> No emergency signs</li>
+        <li><strong>Problem area:</strong> ${readableArea}</li>
+        <li><strong>How bad it is:</strong> ${readableSeverity}</li>
+      </ul>
+      <p class="screen-intro">NHS 111 will use this so you don't have to repeat yourself.</p>
+      <button type="button" id="btn-consent-yes" class="btn-primary btn-stack">Yes, share and request callback</button>
+      <button type="button" id="btn-consent-no" class="btn-secondary btn-full btn-stack">No, I'll call 111 myself</button>
+      <button type="button" id="btn-consent-back" class="btn-back">Back</button>
+    </section>
+  `);
+ 
+  document.getElementById("btn-consent-yes").addEventListener("click", openCallbackConfirmationScreen);
+ 
+  // No -> call 111 yourself, nothing shared
+  document.getElementById("btn-consent-no").addEventListener("click", () => {
+    showScreen(`
+      <section class="start-card" aria-labelledby="self-call-heading">
+        <h2 id="self-call-heading" class="screen-heading">Call NHS 111 yourself</h2>
+        <p>Your answers were not shared. You can speak directly to an NHS 111 adviser.</p>
+        <button type="button" id="btn-sim-111" class="btn-primary btn-stack">Call 111 (free, 24/7)</button>
+        <p id="self-call-status" class="status-note" aria-live="polite"></p>
+        <p class="safety-net">If you get worse, call 999.</p>
+        <button type="button" id="btn-self-home" class="btn-secondary btn-full">Back to start</button>
+        <button type="button" id="btn-self-back" class="btn-back">Back</button>
+      </section>
+    `);
+ 
+    document.getElementById("btn-sim-111").addEventListener("click", () => {
+      document.getElementById("self-call-status").textContent =
+        "Prototype demo: dialling 111 (free, 24/7). No real call was made.";
+    });
+    document.getElementById("btn-self-home").addEventListener("click", resetAndGoHome);
+    document.getElementById("btn-self-back").addEventListener("click", openConsentScreen);
+  });
+ 
+  document.getElementById("btn-consent-back").addEventListener("click", openRecommendationScreen);
+}
+ 
+// Screen 6b: Callback confirmation (closure + wait time)
+function openCallbackConfirmationScreen() {
+  showScreen(`
+    <section class="start-card confirm-card" aria-labelledby="confirm-heading">
+      <h2 id="confirm-heading" class="confirm-heading"><span aria-hidden="true">✓ </span>Callback requested</h2>
+      <p class="wait-badge">Expected wait: about 1 hour (sample)</p>
+      <p>We'll call the number on your NHS account (ending 123).</p>
+      <div class="tips-box">
+        <p class="tips-title">While you wait</p>
+        <ul class="tips-list">
+          <li>Keep your phone nearby and turned up</li>
+          <li>Sip water slowly if you can</li>
+          <li>Rest somewhere comfortable</li>
+        </ul>
+      </div>
+      <p class="safety-net">If you get worse, call 999.</p>
+      <button type="button" id="btn-confirm-home" class="btn-primary">Back to start</button>
+    </section>
+  `);
+ 
+  document.getElementById("btn-confirm-home").addEventListener("click", resetAndGoHome);
+}
+ 
+// Simple confirmation for non-callback routes (Pharmacy, GP, NHS 111 option 2)
+function openSimpleConfirmationScreen(rec) {
+  const titleMap = {
+    pharmacy: "Pharmacy details saved",
+    gp: "GP appointment guidance saved",
+    "mental-health": "Support details ready"
+  };
+  const heading = titleMap[rec.category] || "Service details saved";
+ 
+  showScreen(`
+    <section class="start-card confirm-card" aria-labelledby="simple-confirm-heading">
+      <h2 id="simple-confirm-heading" class="confirm-heading"><span aria-hidden="true">✓ </span>${heading}</h2>
+      <p><strong>Recommended service:</strong> ${rec.service}</p>
+      ${rec.extra ? `<p>${rec.extra}</p>` : ""}
+      <div class="tips-box">
+        <p class="tips-title">Helpful reminders</p>
+        <ul class="tips-list">
+          <li>Check opening times before you travel</li>
+          <li>Take a list of any regular medicines with you</li>
+        </ul>
+      </div>
+      <p class="safety-net">If you get worse, call 999.</p>
+      <button type="button" id="btn-simple-home" class="btn-primary">Back to start</button>
+    </section>
+  `);
+ 
+  document.getElementById("btn-simple-home").addEventListener("click", resetAndGoHome);
 }
  
 // Re-bind controls whenever the home screen is rendered

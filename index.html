@@ -7,13 +7,38 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header>
-    <h1>Care Navigator</h1>
+  <header class="site-header">
+    <div class="header-inner">
+      <h1 class="app-title">Care Navigator</h1>
+     <a href="#" id="btn-999" class="btn-999" aria-label="Call 999 for life-threatening emergencies">Call 999</a>
+    </div>
   </header>
 
-  <main id="app">
-    <p>Student concept prototype. Not affiliated with the NHS.</p>
+  <main id="app" class="main-content" tabindex="-1">
+    <section class="start-card" aria-labelledby="welcome-heading">
+      <h2 id="welcome-heading" class="visually-hidden">Welcome to Care Navigator</h2>
+      <p class="reassuring-copy">Not sure where to go? We'll help you choose the right NHS service.</p>
+
+      <button type="button" id="btn-get-help" class="btn-primary">
+        Get help now
+      </button>
+
+      <div class="utility-controls" role="group" aria-label="Accessibility controls">
+        <button type="button" id="btn-text-size" class="btn-secondary" aria-pressed="false">
+          Larger text
+        </button>
+        <button type="button" id="btn-read-aloud" class="btn-secondary" aria-pressed="false">
+          Read aloud
+        </button>
+      </div>
+
+      <p id="status-live" class="status-note" aria-live="polite"></p>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <p>Student concept prototype. Not affiliated with the NHS. Sample data only.</p>
+  </footer>
 
   <script src="app.js"></script>
 </body>

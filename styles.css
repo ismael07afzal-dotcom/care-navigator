@@ -172,6 +172,13 @@ a {
   scroll-margin-top: 150px;
 }
 
+/* Extra clearance for the taller sticky header in Larger text mode (320px edge case) */
+body.large-text .start-card,
+body.large-text button,
+body.large-text a {
+  scroll-margin-top: 230px;
+}
+
 /* 9. Screen-reader-only helper */
 .visually-hidden {
   position: absolute;

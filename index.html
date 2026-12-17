@@ -4,13 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Care Navigator</title>
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23005EB8'/%3E%3Cpath d='M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z' fill='%23FFFFFF'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
       <h1 class="app-title">Care Navigator</h1>
-     <a href="#" id="btn-999" class="btn-999" aria-label="Call 999 for life-threatening emergencies">Call 999</a>
+      <button type="button" id="btn-999" class="btn-999" aria-label="Call 999 for life-threatening emergencies">Call 999</button>
+    </div>
+
+    <div class="a11y-bar" role="group" aria-label="Accessibility controls">
+      <button type="button" id="btn-text-size" class="btn-a11y" aria-pressed="false">
+        Larger text
+      </button>
+      <button type="button" id="btn-read-aloud" class="btn-a11y" aria-pressed="false">
+        Read aloud
+      </button>
     </div>
   </header>
 
@@ -23,15 +33,6 @@
         Get help now
       </button>
 
-      <div class="utility-controls" role="group" aria-label="Accessibility controls">
-        <button type="button" id="btn-text-size" class="btn-secondary" aria-pressed="false">
-          Larger text
-        </button>
-        <button type="button" id="btn-read-aloud" class="btn-secondary" aria-pressed="false">
-          Read aloud
-        </button>
-      </div>
-
       <p id="status-live" class="status-note" aria-live="polite"></p>
     </section>
   </main>
@@ -40,6 +41,6 @@
     <p>Student concept prototype. Not affiliated with the NHS. Sample data only.</p>
   </footer>
 
-  <script src="app.js?v=5"></script>
+  <script src="app.js"></script>
 </body>
 </html>

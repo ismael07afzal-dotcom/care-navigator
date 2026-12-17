@@ -26,35 +26,34 @@ const btn999 = document.getElementById("btn-999");
 const textSizeBtn = document.getElementById("btn-text-size");
 const readAloudBtn = document.getElementById("btn-read-aloud");
 
-// Sample local services near Margaret in Kingston upon Thames
+// Fictional local sample services near Margaret in Kingston upon Thames
 const sampleServices = {
   "111-callback": [
-    { name: "NHS 111 Urgent Clinical Callback", distance: "Phone callback", note: "Free on NHS" },
-    { name: "Kingston Urgent Treatment Centre (Galsworthy Rd)", distance: "0.8 miles", note: "Free on NHS" }
+    { name: "NHS 111 Urgent Clinical Callback", distance: "Phone callback", note: "Free on NHS", phoneOnly: true },
+    { name: "Kingston Urgent Treatment Centre (Sample)", distance: "0.8 miles", note: "Free on NHS", phoneOnly: false }
   ],
   "mental-health": [
-    { name: "NHS 111 Mental Health Service (Option 2)", distance: "24/7 phone line", note: "Free on NHS" },
-    { name: "Kingston Safe Haven Crisis Cafe", distance: "0.6 miles", note: "Free on NHS" }
+    { name: "NHS 111 Mental Health Service (Option 2)", distance: "24/7 phone line", note: "Free on NHS", phoneOnly: true },
+    { name: "Riverside Safe Haven Cafe (Sample)", distance: "0.6 miles", note: "Free on NHS", phoneOnly: false }
   ],
   gp: [
-    { name: "Kingston Health Centre GP Hub", distance: "0.5 miles", note: "Free on NHS" },
-    { name: "NHS 111 Out-of-Hours GP Service", distance: "Phone triage", note: "Free on NHS" }
+    { name: "Riverside Health Centre GP Hub (Sample)", distance: "0.5 miles", note: "Free on NHS", phoneOnly: false },
+    { name: "NHS 111 Out-of-Hours GP Service", distance: "Phone triage", note: "Free on NHS", phoneOnly: true }
   ],
   pharmacy: [
-    { name: "Boots Pharmacy — Clarence Street, Kingston", distance: "0.4 miles", note: "Free on NHS" },
-    { name: "Day Lewis Pharmacy — Surbiton Road", distance: "0.7 miles", note: "Free on NHS" }
+    { name: "High Street Community Pharmacy (Sample)", distance: "0.4 miles", note: "Free on NHS", phoneOnly: false },
+    { name: "Oakwood Corner Pharmacy (Sample)", distance: "0.7 miles", note: "Free on NHS", phoneOnly: false }
   ],
   "111-general": [
-    { name: "NHS 111 Online & Phone Triage", distance: "24/7 support", note: "Free on NHS" },
-    { name: "Kingston Urgent Treatment Centre", distance: "0.8 miles", note: "Free on NHS" }
+    { name: "NHS 111 Online & Phone Triage", distance: "24/7 support", note: "Free on NHS", phoneOnly: true },
+    { name: "Kingston Urgent Treatment Centre (Sample)", distance: "0.8 miles", note: "Free on NHS", phoneOnly: false }
   ]
 };
 
-// Persistent global accessibility controls (Fixes #3)
+// Persistent global accessibility controls (fixed label; aria-pressed conveys state)
 textSizeBtn.addEventListener("click", () => {
   const active = document.body.classList.toggle("large-text");
   textSizeBtn.setAttribute("aria-pressed", String(active));
-  textSizeBtn.textContent = active ? "Standard text" : "Larger text";
   const live = document.getElementById("status-live") || document.getElementById("rec-live-status");
   if (live) live.textContent = active ? "Larger text on" : "Larger text off";
 });
@@ -362,13 +361,11 @@ function openRecommendationScreen() {
           <span class="badge-free">${srv.note}</span>
           <span class="badge-dist">• ${srv.distance}</span>
         </div>
-        <div class="service-actions">
+        <div class="service-actions"${srv.phoneOnly ? ' style="grid-template-columns: 1fr;"' : ""}>
           <button type="button" class="btn-small btn-sim-call" data-service="${srv.name}">
             Call
           </button>
-          <button type="button" class="btn-small btn-sim-dir" data-service="${srv.name}">
-            Directions
-          </button>
+          ${srv.phoneOnly ? "" : `<button type="button" class="btn-small btn-sim-dir" data-service="${srv.name}">Directions</button>`}
         </div>
       </article>
     `
@@ -587,7 +584,7 @@ function openSimpleConfirmationScreen(rec) {
   document.getElementById("btn-simple-home").addEventListener("click", resetAndGoHome);
 }
 
-// Persistent header 999 button (Fixes #5: restores previous screen on "Go back")
+// Persistent header 999 button (restores previous screen on "Go back")
 if (btn999) {
   btn999.addEventListener("click", () => {
     lastScreenFn = currentScreenFn;

@@ -157,11 +157,19 @@ body.large-text {
   min-height: 1.4em;
 }
 
-/* 8. High-visibility keyboard focus indicator */
+/* 8. High-visibility keyboard focus indicator (NHS.UK yellow + black style) */
 button:focus-visible,
 a:focus-visible {
   outline: 3px solid #FFEB3B;
-  outline-offset: 2px;
+  outline-offset: 0;
+  box-shadow: 0 0 0 6px #212B32;
+}
+
+/* Prevent focused elements from hiding behind the sticky header */
+.start-card,
+button,
+a {
+  scroll-margin-top: 150px;
 }
 
 /* 9. Screen-reader-only helper */
@@ -360,7 +368,7 @@ a:focus-visible {
   color: #003087;
 }
 
-/* Optional polish: tappable Samaritans call button */
+/* Tappable Samaritans call button */
 .btn-samaritans {
   width: 100%;
   min-height: 48px;

@@ -1,7 +1,7 @@
 * {
   box-sizing: border-box;
 }
- 
+
 /* 1. Base page typography and colours */
 body {
   margin: 0;
@@ -11,12 +11,12 @@ body {
   color: #212B32;
   background-color: #F0F4F5;
 }
- 
+
 body.large-text {
   font-size: 23px;
 }
- 
-/* 2. Sticky header and inner layout */
+
+/* 2. Sticky header and inner layout (wraps cleanly below 320px / 200% zoom) */
 .site-header {
   position: sticky;
   top: 0;
@@ -25,22 +25,23 @@ body.large-text {
   color: #FFFFFF;
   padding: 16px;
 }
- 
+
 .header-inner {
   max-width: 480px;
   margin: 0 auto;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  gap: 10px 12px;
 }
- 
+
 .app-title {
   margin: 0;
   font-size: 1.25em;
   color: #FFFFFF;
 }
- 
+
 /* 3. Always-visible 999 emergency button */
 .btn-999 {
   display: inline-flex;
@@ -50,36 +51,66 @@ body.large-text {
   padding: 10px 16px;
   background-color: #D5281B;
   color: #FFFFFF;
+  font-family: inherit;
+  font-size: 1em;
   font-weight: 700;
+  border: none;
   border-radius: 8px;
-  text-decoration: none;
-  white-space: nowrap;
+  cursor: pointer;
 }
- 
+
 .btn-999:hover {
   background-color: #AA1E13;
 }
- 
+
+/* Persistent accessibility bar visible on all screens */
+.a11y-bar {
+  max-width: 480px;
+  margin: 10px auto 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.btn-a11y {
+  min-height: 48px;
+  padding: 8px 12px;
+  background-color: #FFFFFF;
+  color: #003087;
+  border: 2px solid #FFFFFF;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.9em;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-a11y[aria-pressed="true"] {
+  background-color: #FFEB3B;
+  color: #212B32;
+  border-color: #212B32;
+}
+
 /* 4. Centred main container */
 .main-content {
   max-width: 480px;
   margin: 0 auto;
   padding: 24px;
 }
- 
-/* 5. Card */
+
+/* 5. Card container */
 .start-card {
   background-color: #FFFFFF;
   padding: 24px;
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(33, 43, 50, 0.12);
 }
- 
+
 .reassuring-copy {
   margin-top: 0;
   margin-bottom: 20px;
 }
- 
+
 /* 6. Primary action button */
 .btn-primary {
   display: block;
@@ -88,71 +119,36 @@ body.large-text {
   padding: 14px 20px;
   background-color: #005EB8;
   color: #FFFFFF;
+  font-family: inherit;
   font-size: 1.15em;
   font-weight: 700;
   border: none;
   border-radius: 8px;
   cursor: pointer;
 }
- 
+
 .btn-primary:hover {
   background-color: #003087;
 }
- 
-.btn-danger {
-  background-color: #D5281B;
-}
- 
-.btn-danger:hover {
-  background-color: #AA1E13;
-}
- 
-.btn-stack {
-  margin-bottom: 12px;
-}
- 
-/* 7. Utility controls & secondary buttons */
-.utility-controls {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-top: 16px;
-}
- 
+
+/* 7. Secondary button */
 .btn-secondary {
   min-height: 48px;
   padding: 10px 12px;
   background-color: #FFFFFF;
   border: 2px solid #005EB8;
   color: #005EB8;
+  font-family: inherit;
   font-size: 0.95em;
   font-weight: 700;
   border-radius: 8px;
   cursor: pointer;
 }
- 
-.btn-secondary[aria-pressed="true"] {
+
+.btn-secondary:hover {
   background-color: #E8F1FA;
 }
- 
-.btn-full {
-  width: 100%;
-}
- 
-.btn-back {
-  display: block;
-  width: 100%;
-  min-height: 48px;
-  margin-top: 12px;
-  background: none;
-  border: none;
-  color: #005EB8;
-  font-size: 1em;
-  font-weight: 700;
-  text-decoration: underline;
-  cursor: pointer;
-}
- 
+
 .status-note {
   margin-top: 14px;
   margin-bottom: 0;
@@ -160,15 +156,14 @@ body.large-text {
   color: #003087;
   min-height: 1.4em;
 }
- 
-/* 8. High-visibility keyboard focus (WCAG 1.4.11 / 2.4.7) */
+
+/* 8. High-visibility keyboard focus indicator */
 button:focus-visible,
 a:focus-visible {
   outline: 3px solid #FFEB3B;
-  outline-offset: 0;
-  box-shadow: 0 0 0 6px #212B32;
+  outline-offset: 2px;
 }
- 
+
 /* 9. Screen-reader-only helper */
 .visually-hidden {
   position: absolute;
@@ -178,188 +173,259 @@ a:focus-visible {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
- 
+
 /* 10. Footer disclaimer */
 .site-footer {
   max-width: 480px;
   margin: 0 auto;
   padding: 0 24px 24px;
   color: #4C6272;
-  font-size: 0.85em;
+  font-size: 16px;
   text-align: center;
 }
- 
-/* 11. Flow screen text */
+
+/* Step progress label & screen headings */
 .step-label {
   margin: 0 0 6px;
   font-size: 0.85em;
   font-weight: 700;
   color: #005EB8;
 }
- 
+
 .screen-heading {
-  margin: 0 0 10px;
+  margin: 0 0 12px;
   font-size: 1.3em;
 }
- 
+
 .screen-intro {
-  margin: 0 0 10px;
+  margin: 0 0 16px;
 }
- 
-/* 12. Red-flag and emergency screens */
+
 .redflag-list {
-  margin: 0 0 18px;
+  margin: 0 0 20px;
   padding-left: 22px;
-  line-height: 1.4;
+  line-height: 1.45;
 }
- 
-.urgent-card {
-  border: 3px solid #D5281B;
-}
- 
-.urgent-heading {
-  margin-top: 0;
-  color: #D5281B;
-}
- 
-.urgent-status {
-  color: #D5281B;
-  font-weight: 700;
-}
- 
-/* 13. Problem area tiles (Screen 3) */
+
+/* Screen 3: 2-column symptom area tile grid */
 .area-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
+  margin-bottom: 16px;
 }
- 
+
 .area-tile {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  text-align: center;
   min-height: 96px;
-  padding: 12px;
-  background: #FFFFFF;
-  border: 2px solid #005EB8;
-  border-radius: 8px;
+  padding: 14px 10px;
+  background-color: #FFFFFF;
+  border: 2px solid #4C6272;
+  border-radius: 10px;
   color: #212B32;
+  font-family: inherit;
   font-size: 0.95em;
   font-weight: 700;
-  text-align: center;
   cursor: pointer;
+  gap: 6px;
 }
- 
+
 .area-tile:hover {
-  background: #E8F1FA;
+  background-color: #E8F1FA;
+  border-color: #005EB8;
 }
- 
+
 .area-tile--wide {
-  grid-column: 1 / -1;
+  grid-column: span 2;
+  min-height: 68px;
+  flex-direction: row;
+  gap: 10px;
 }
- 
+
 .tile-emoji {
-  font-size: 1.8em;
+  font-size: 1.45em;
   line-height: 1;
 }
- 
-/* 14. Severity options (Screen 4) */
+
+/* Screen 4: Severity option cards (scaled in em to respect Larger text) */
 .severity-list {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  margin-bottom: 16px;
 }
- 
+
 .severity-btn {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  width: 100%;
-  min-height: 72px;
-  padding: 14px 16px;
-  background: #FFFFFF;
-  border: 2px solid #005EB8;
-  border-radius: 8px;
-  color: #212B32;
   text-align: left;
+  width: 100%;
+  min-height: 64px;
+  padding: 14px 16px;
+  background-color: #FFFFFF;
+  border: 2px solid #4C6272;
+  border-radius: 10px;
+  color: #212B32;
+  font-family: inherit;
+  font-size: 1em;
   cursor: pointer;
+  gap: 4px;
 }
- 
+
 .severity-btn:hover {
-  background: #E8F1FA;
+  background-color: #E8F1FA;
+  border-color: #005EB8;
 }
- 
+
 .severity-title {
   font-size: 1.1em;
   font-weight: 700;
-  color: #005EB8;
+  color: #003087;
 }
- 
+
 .severity-desc {
   font-size: 0.95em;
-}
- 
-/* 15. Recommendation (Screen 5) */
-.rec-card {
-  border: 3px solid #007F3B;
-  border-radius: 8px;
-  padding: 16px;
-  margin-bottom: 20px;
-}
- 
-.rec-service {
-  margin: 0 0 8px;
-  font-size: 1.35em;
+  font-weight: 400;
   color: #212B32;
 }
- 
+
+/* Urgent & utility button modifiers */
+.btn-danger {
+  background-color: #D5281B;
+  margin-bottom: 12px;
+}
+
+.btn-danger:hover {
+  background-color: #AA1E13;
+}
+
+.btn-stack {
+  margin-bottom: 12px;
+}
+
+.btn-back {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 4px;
+  background: transparent;
+  border: none;
+  color: #005EB8;
+  font-family: inherit;
+  font-size: 0.95em;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.urgent-card {
+  border: 3px solid #D5281B;
+}
+
+.urgent-heading {
+  margin-top: 0;
+  color: #D5281B;
+}
+
+.urgent-status {
+  color: #D5281B;
+  font-weight: 700;
+}
+
+/* Screen 5: Green-bordered recommendation card */
+.rec-card {
+  background-color: #F2F9F4;
+  border: 3px solid #007F3B;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 18px;
+}
+
+.rec-service {
+  margin: 0 0 10px;
+  font-size: 1.45em;
+  color: #005A2B;
+}
+
 .rec-extra {
   margin: 0 0 12px;
+  padding: 10px 12px;
+  background-color: #FFFFFF;
+  border-left: 4px solid #005EB8;
+  font-weight: 700;
+  color: #003087;
+}
+
+/* Optional polish: tappable Samaritans call button */
+.btn-samaritans {
+  width: 100%;
+  min-height: 48px;
+  margin-bottom: 12px;
+  padding: 12px 16px;
+  background-color: #FFFFFF;
+  border: 2px solid #005EB8;
+  border-radius: 8px;
+  color: #005EB8;
+  font-family: inherit;
+  font-size: 1em;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-samaritans:hover {
+  background-color: #E8F1FA;
+}
+
+.why-box {
+  margin: 0 0 16px;
+  padding-top: 10px;
+  border-top: 1px solid #B7D8C5;
+}
+
+.why-title {
+  margin: 0 0 4px;
+  font-size: 0.9em;
   font-weight: 700;
   color: #212B32;
 }
- 
-.why-box {
-  background: #F0F4F5;
-  border-left: 4px solid #005EB8;
-  padding: 10px 14px;
-  margin-bottom: 16px;
-}
- 
-.why-title {
-  margin: 0 0 4px;
-  font-weight: 700;
-}
- 
+
 .why-text {
   margin: 0;
+  font-size: 0.95em;
 }
- 
-/* 16. Service cards */
+
+/* Local service cards */
 .services-heading {
-  margin: 0 0 10px;
-  font-size: 1.1em;
+  margin: 0 0 12px;
+  font-size: 1.15em;
+  color: #212B32;
 }
- 
+
 .service-list {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  margin-bottom: 18px;
 }
- 
+
 .service-item {
-  border: 1px solid #AEB7BD;
-  border-radius: 8px;
-  padding: 14px;
+  background-color: #FFFFFF;
+  border: 2px solid #4C6272;
+  border-radius: 10px;
+  padding: 14px 16px;
 }
- 
+
 .service-name {
   margin: 0 0 8px;
   font-size: 1em;
+  font-weight: 700;
+  color: #003087;
 }
- 
+
 .service-meta {
   display: flex;
   flex-wrap: wrap;
@@ -368,109 +434,128 @@ a:focus-visible {
   margin-bottom: 12px;
   font-size: 0.85em;
 }
- 
-.badge {
-  padding: 2px 10px;
-  border-radius: 999px;
-  font-weight: 700;
-}
- 
+
 .badge-open {
-  background: #007F3B;
+  display: inline-block;
+  padding: 3px 10px;
+  background-color: #007F3B;
   color: #FFFFFF;
+  font-weight: 700;
+  border-radius: 6px;
 }
- 
+
 .badge-free {
-  background: #E8F1FA;
-  color: #003087;
+  font-weight: 700;
+  color: #212B32;
 }
- 
+
 .badge-dist {
   color: #4C6272;
 }
- 
+
 .service-actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
 }
- 
+
 .btn-small {
   min-height: 48px;
-  background: #FFFFFF;
+  padding: 8px 12px;
+  background-color: #FFFFFF;
   border: 2px solid #005EB8;
-  border-radius: 8px;
   color: #005EB8;
+  font-family: inherit;
   font-size: 0.9em;
   font-weight: 700;
+  border-radius: 8px;
   cursor: pointer;
 }
- 
+
 .btn-small:hover {
-  background: #E8F1FA;
+  background-color: #E8F1FA;
 }
- 
+
 .nav-row {
-  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
 }
- 
-.service-actions--single {
-  grid-template-columns: 1fr;
-}
- 
-/* 17. Consent (Screen 6a) */
+
+/* Screen 6a: GDPR Consent summary box */
 .consent-summary {
-  margin: 0 0 14px;
-  padding: 12px 14px 12px 34px;
-  background: #F0F4F5;
-  border-left: 4px solid #005EB8;
-  line-height: 1.6;
+  background-color: #F4F8FB;
+  border: 2px solid #4C6272;
+  border-radius: 10px;
+  padding: 16px;
+  margin: 0 0 16px;
+  list-style: none;
 }
- 
-/* 18. Confirmation (Screen 6b) */
+
+.consent-summary li {
+  padding: 6px 0;
+  border-bottom: 1px solid #D8E2E8;
+  font-size: 0.95em;
+}
+
+.consent-summary li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.consent-summary li:first-child {
+  padding-top: 0;
+}
+
+/* Screen 6b: Confirmation & safety net */
 .confirm-card {
+  background-color: #F2F9F4;
   border: 3px solid #007F3B;
 }
- 
+
 .confirm-heading {
   margin: 0 0 12px;
-  font-size: 1.3em;
-  color: #007F3B;
+  font-size: 1.4em;
+  color: #005A2B;
 }
- 
+
 .wait-badge {
   display: inline-block;
-  margin: 0 0 12px;
-  padding: 6px 12px;
-  background: #E8F1FA;
+  padding: 8px 12px;
+  margin: 0 0 14px;
+  background-color: #FFFFFF;
+  border: 2px solid #007F3B;
   border-radius: 8px;
-  color: #003087;
   font-weight: 700;
+  color: #005A2B;
 }
- 
+
 .tips-box {
-  background: #F0F4F5;
-  border-radius: 8px;
-  padding: 12px 14px;
-  margin: 12px 0;
+  background-color: #FFFFFF;
+  border-left: 4px solid #005EB8;
+  padding: 12px 16px;
+  margin: 16px 0;
 }
- 
+
 .tips-title {
   margin: 0 0 6px;
   font-weight: 700;
+  color: #003087;
 }
- 
+
 .tips-list {
   margin: 0;
-  padding-left: 22px;
+  padding-left: 20px;
+  line-height: 1.45;
 }
- 
+
 .safety-net {
-  margin: 12px 0 16px;
-  padding: 10px 14px;
-  border-left: 4px solid #D5281B;
-  background: #FDECEA;
-  color: #212B32;
+  margin: 16px 0 20px;
+  padding: 12px 14px;
+  background-color: #FDF2F2;
+  border: 2px solid #D5281B;
+  border-radius: 8px;
+  color: #AA1E13;
   font-weight: 700;
 }
- 

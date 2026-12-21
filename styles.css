@@ -172,7 +172,6 @@ a {
   scroll-margin-top: 150px;
 }
 
-/* Extra clearance for the taller sticky header in Larger text mode (320px edge case) */
 body.large-text .start-card,
 body.large-text button,
 body.large-text a {
@@ -222,12 +221,12 @@ body.large-text a {
   line-height: 1.45;
 }
 
-/* Screen 3: 2-column symptom area tile grid */
+/* Fix 1: Screen 3 symptom tile spacing (WCAG 2.5.8, Fitts's Law) */
 .area-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: 18px;
+  margin-bottom: 18px;
 }
 
 .area-tile {
@@ -236,8 +235,9 @@ body.large-text a {
   align-items: center;
   justify-content: center;
   text-align: center;
+  width: 100%;
   min-height: 96px;
-  padding: 14px 10px;
+  padding: 16px 12px;
   background-color: #FFFFFF;
   border: 2px solid #4C6272;
   border-radius: 10px;
@@ -246,7 +246,7 @@ body.large-text a {
   font-size: 0.95em;
   font-weight: 700;
   cursor: pointer;
-  gap: 6px;
+  gap: 8px;
 }
 
 .area-tile:hover {
@@ -434,6 +434,28 @@ body.large-text a {
   padding: 14px 16px;
 }
 
+/* Fix 2: Distinct Call card vs. Walk-in UTC card (Nielsen #2) */
+.rec-badge {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 3px 10px;
+  background-color: #007F3B;
+  color: #FFFFFF;
+  font-size: 0.8em;
+  font-weight: 700;
+  border-radius: 6px;
+}
+
+.service-item--call {
+  border-left: 6px solid #005EB8;
+  background-color: #F4F8FB;
+}
+
+.service-item--walkin {
+  border-left: 6px solid #007F3B;
+  background-color: #F2F9F4;
+}
+
 .service-name {
   margin: 0 0 8px;
   font-size: 1em;
@@ -446,8 +468,14 @@ body.large-text a {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   font-size: 0.85em;
+}
+
+.service-next {
+  margin: 0 0 12px;
+  font-size: 0.9em;
+  color: #212B32;
 }
 
 .badge-open {
@@ -489,6 +517,17 @@ body.large-text a {
 
 .btn-small:hover {
   background-color: #E8F1FA;
+}
+
+.btn-small--primary {
+  background-color: #005EB8;
+  color: #FFFFFF;
+  border-color: #005EB8;
+}
+
+.btn-small--primary:hover {
+  background-color: #003087;
+  border-color: #003087;
 }
 
 .nav-row {

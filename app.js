@@ -80,8 +80,8 @@ const sampleServices = {
       phoneOnly: false,
       isCallbackCard: false,
       recommended: true,
-      nextStep: "Book a same-day slot with a GP or nurse practitioner.",
-      actionText: "🚶 Visit GP hub"
+      nextStep: "Walk in for a same-day assessment with a GP or nurse practitioner.",
+      actionText: "🚶 Walk in: no booking needed"
     },
     {
       name: "NHS 111 Out-of-Hours GP Service",
@@ -252,7 +252,7 @@ function showScreen(html, screenFn) {
   if (screenFn) currentScreenFn = screenFn;
   appEl.innerHTML = html;
   window.scrollTo(0, 0);
-  appEl.focus();
+  appEl.focus({ preventScroll: true });
 }
 
 function resetAndGoHome() {

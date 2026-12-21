@@ -27,26 +27,107 @@ const textSizeBtn = document.getElementById("btn-text-size");
 const readAloudBtn = document.getElementById("btn-read-aloud");
 
 // Fictional local sample services near Margaret in Kingston upon Thames
+// Fix 2: distinct action labels, one-line next steps, recommended option first
 const sampleServices = {
   "111-callback": [
-    { name: "NHS 111 Urgent Clinical Callback", distance: "Phone callback", note: "Free on NHS", phoneOnly: true },
-    { name: "Kingston Urgent Treatment Centre (Sample)", distance: "0.8 miles", note: "Free on NHS", phoneOnly: false }
+    {
+      name: "NHS 111 Urgent Clinical Callback",
+      distance: "Phone callback",
+      note: "Free on NHS",
+      phoneOnly: true,
+      recommended: true,
+      nextStep: "A nurse or clinician will call you back to advise what to do.",
+      actionText: "📞 Call NHS 111 now"
+    },
+    {
+      name: "Kingston Urgent Treatment Centre (Sample)",
+      distance: "0.8 miles",
+      note: "Free on NHS",
+      phoneOnly: false,
+      recommended: false,
+      nextStep: "Walk in for face-to-face urgent care without an appointment.",
+      actionText: "🚶 Walk in: no appointment needed"
+    }
   ],
   "mental-health": [
-    { name: "NHS 111 Mental Health Service (Option 2)", distance: "24/7 phone line", note: "Free on NHS", phoneOnly: true },
-    { name: "Riverside Safe Haven Cafe (Sample)", distance: "0.6 miles", note: "Free on NHS", phoneOnly: false }
+    {
+      name: "NHS 111 Mental Health Service (Option 2)",
+      distance: "24/7 phone line",
+      note: "Free on NHS",
+      phoneOnly: true,
+      recommended: true,
+      nextStep: "Speak directly to a trained mental health adviser.",
+      actionText: "📞 Call NHS 111 option 2"
+    },
+    {
+      name: "Riverside Safe Haven Cafe (Sample)",
+      distance: "0.6 miles",
+      note: "Free on NHS",
+      phoneOnly: false,
+      recommended: false,
+      nextStep: "Drop in for calm, face-to-face support in the evening.",
+      actionText: "🚶 Walk in: no appointment needed"
+    }
   ],
   gp: [
-    { name: "Riverside Health Centre GP Hub (Sample)", distance: "0.5 miles", note: "Free on NHS", phoneOnly: false },
-    { name: "NHS 111 Out-of-Hours GP Service", distance: "Phone triage", note: "Free on NHS", phoneOnly: true }
+    {
+      name: "Riverside Health Centre GP Hub (Sample)",
+      distance: "0.5 miles",
+      note: "Free on NHS",
+      phoneOnly: false,
+      recommended: true,
+      nextStep: "Book a same-day slot with a GP or nurse practitioner.",
+      actionText: "🚶 Visit GP hub"
+    },
+    {
+      name: "NHS 111 Out-of-Hours GP Service",
+      distance: "Phone triage",
+      note: "Free on NHS",
+      phoneOnly: true,
+      recommended: false,
+      nextStep: "A duty doctor will call you back if your GP is closed.",
+      actionText: "📞 Call NHS 111 now"
+    }
   ],
   pharmacy: [
-    { name: "High Street Community Pharmacy (Sample)", distance: "0.4 miles", note: "Free on NHS", phoneOnly: false },
-    { name: "Oakwood Corner Pharmacy (Sample)", distance: "0.7 miles", note: "Free on NHS", phoneOnly: false }
+    {
+      name: "High Street Community Pharmacy (Sample)",
+      distance: "0.4 miles",
+      note: "Free on NHS",
+      phoneOnly: false,
+      recommended: true,
+      nextStep: "Speak to a pharmacist in a private room for quick advice.",
+      actionText: "🚶 Walk in: no appointment needed"
+    },
+    {
+      name: "Oakwood Corner Pharmacy (Sample)",
+      distance: "0.7 miles",
+      note: "Free on NHS",
+      phoneOnly: false,
+      recommended: false,
+      nextStep: "Open late for over-the-counter treatment and advice.",
+      actionText: "🚶 Walk in: no appointment needed"
+    }
   ],
   "111-general": [
-    { name: "NHS 111 Online & Phone Triage", distance: "24/7 support", note: "Free on NHS", phoneOnly: true },
-    { name: "Kingston Urgent Treatment Centre (Sample)", distance: "0.8 miles", note: "Free on NHS", phoneOnly: false }
+    {
+      name: "NHS 111 Online & Phone Triage",
+      distance: "24/7 support",
+      note: "Free on NHS",
+      phoneOnly: true,
+      recommended: true,
+      nextStep: "An adviser will ask a few questions and guide you safely.",
+      actionText: "📞 Call NHS 111 now"
+    },
+    {
+      name: "Kingston Urgent Treatment Centre (Sample)",
+      distance: "0.8 miles",
+      note: "Free on NHS",
+      phoneOnly: false,
+      recommended: false,
+      nextStep: "Walk in for face-to-face urgent care without an appointment.",
+      actionText: "🚶 Walk in: no appointment needed"
+    }
   ]
 };
 
@@ -354,16 +435,22 @@ function openRecommendationScreen() {
   const serviceCardsHTML = services
     .map(
       (srv) => `
-      <article class="service-item">
+      <article class="service-item ${srv.phoneOnly ? "service-item--call" : "service-item--walkin"}">
+        ${srv.recommended ? `<span class="rec-badge">Recommended for you</span>` : ""}
         <h4 class="service-name">${srv.name}</h4>
         <div class="service-meta">
           <span class="badge-open">Open now</span>
           <span class="badge-free">${srv.note}</span>
           <span class="badge-dist">• ${srv.distance}</span>
         </div>
+        <p class="service-next">${srv.nextStep}</p>
         <div class="service-actions"${srv.phoneOnly ? ' style="grid-template-columns: 1fr;"' : ""}>
-          <button type="button" class="btn-small btn-sim-call" data-service="${srv.name}">
-            Call
+          <button
+            type="button"
+            class="btn-small ${srv.recommended ? "btn-small--primary" : ""} btn-sim-call"
+            data-service="${srv.name}"
+          >
+            ${srv.actionText}
           </button>
           ${srv.phoneOnly ? "" : `<button type="button" class="btn-small btn-sim-dir" data-service="${srv.name}">Directions</button>`}
         </div>

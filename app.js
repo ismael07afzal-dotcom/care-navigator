@@ -27,7 +27,6 @@ const textSizeBtn = document.getElementById("btn-text-size");
 const readAloudBtn = document.getElementById("btn-read-aloud");
 
 // Fictional local sample services near Margaret in Kingston upon Thames
-// Fix 2: distinct action labels, one-line next steps, recommended option first
 const sampleServices = {
   "111-callback": [
     {
@@ -35,15 +34,17 @@ const sampleServices = {
       distance: "Phone callback",
       note: "Free on NHS",
       phoneOnly: true,
+      isCallbackCard: true,
       recommended: true,
       nextStep: "A nurse or clinician will call you back to advise what to do.",
-      actionText: "📞 Call NHS 111 now"
+      actionText: "📞 Request a callback"
     },
     {
       name: "Kingston Urgent Treatment Centre (Sample)",
       distance: "0.8 miles",
       note: "Free on NHS",
       phoneOnly: false,
+      isCallbackCard: false,
       recommended: false,
       nextStep: "Walk in for face-to-face urgent care without an appointment.",
       actionText: "🚶 Walk in: no appointment needed"
@@ -55,6 +56,7 @@ const sampleServices = {
       distance: "24/7 phone line",
       note: "Free on NHS",
       phoneOnly: true,
+      isCallbackCard: false,
       recommended: true,
       nextStep: "Speak directly to a trained mental health adviser.",
       actionText: "📞 Call NHS 111 option 2"
@@ -64,6 +66,7 @@ const sampleServices = {
       distance: "0.6 miles",
       note: "Free on NHS",
       phoneOnly: false,
+      isCallbackCard: false,
       recommended: false,
       nextStep: "Drop in for calm, face-to-face support in the evening.",
       actionText: "🚶 Walk in: no appointment needed"
@@ -75,6 +78,7 @@ const sampleServices = {
       distance: "0.5 miles",
       note: "Free on NHS",
       phoneOnly: false,
+      isCallbackCard: false,
       recommended: true,
       nextStep: "Book a same-day slot with a GP or nurse practitioner.",
       actionText: "🚶 Visit GP hub"
@@ -84,9 +88,10 @@ const sampleServices = {
       distance: "Phone triage",
       note: "Free on NHS",
       phoneOnly: true,
+      isCallbackCard: true,
       recommended: false,
       nextStep: "A duty doctor will call you back if your GP is closed.",
-      actionText: "📞 Call NHS 111 now"
+      actionText: "📞 Request a callback"
     }
   ],
   pharmacy: [
@@ -95,6 +100,7 @@ const sampleServices = {
       distance: "0.4 miles",
       note: "Free on NHS",
       phoneOnly: false,
+      isCallbackCard: false,
       recommended: true,
       nextStep: "Speak to a pharmacist in a private room for quick advice.",
       actionText: "🚶 Walk in: no appointment needed"
@@ -104,6 +110,7 @@ const sampleServices = {
       distance: "0.7 miles",
       note: "Free on NHS",
       phoneOnly: false,
+      isCallbackCard: false,
       recommended: false,
       nextStep: "Open late for over-the-counter treatment and advice.",
       actionText: "🚶 Walk in: no appointment needed"
@@ -115,15 +122,17 @@ const sampleServices = {
       distance: "24/7 support",
       note: "Free on NHS",
       phoneOnly: true,
+      isCallbackCard: true,
       recommended: true,
-      nextStep: "An adviser will ask a few questions and guide you safely.",
-      actionText: "📞 Call NHS 111 now"
+      nextStep: "An adviser will call you back and guide you safely.",
+      actionText: "📞 Request a callback"
     },
     {
       name: "Kingston Urgent Treatment Centre (Sample)",
       distance: "0.8 miles",
       note: "Free on NHS",
       phoneOnly: false,
+      isCallbackCard: false,
       recommended: false,
       nextStep: "Walk in for face-to-face urgent care without an appointment.",
       actionText: "🚶 Walk in: no appointment needed"
@@ -237,11 +246,12 @@ function getRecommendation(area, severity) {
   };
 }
 
-// Screen switching with WCAG 2.4.3 Focus Order management & history tracking
+// Screen switching with WCAG 2.4.3 Focus Order management, history & scroll-to-top
 function showScreen(html, screenFn) {
   window.speechSynthesis?.cancel();
   if (screenFn) currentScreenFn = screenFn;
   appEl.innerHTML = html;
+  window.scrollTo(0, 0);
   appEl.focus();
 }
 
@@ -447,8 +457,9 @@ function openRecommendationScreen() {
         <div class="service-actions"${srv.phoneOnly ? ' style="grid-template-columns: 1fr;"' : ""}>
           <button
             type="button"
-            class="btn-small ${srv.recommended ? "btn-small--primary" : ""} btn-sim-call"
+            class="btn-small ${srv.recommended ? "btn-small--primary" : ""} btn-sim-action"
             data-service="${srv.name}"
+            data-type="${srv.isCallbackCard ? "callback" : srv.phoneOnly ? "call" : "walkin"}"
           >
             ${srv.actionText}
           </button>
@@ -514,9 +525,16 @@ function openRecommendationScreen() {
     }
   });
 
-  document.querySelectorAll(".btn-sim-call").forEach((btn) => {
+  document.querySelectorAll(".btn-sim-action").forEach((btn) => {
     btn.addEventListener("click", () => {
-      liveStatus.textContent = `Prototype demo: calling ${btn.dataset.service}. No real call was made.`;
+      const type = btn.dataset.type;
+      if (type === "callback") {
+        openConsentScreen();
+      } else if (type === "walkin") {
+        liveStatus.textContent = `Prototype demo: ${btn.dataset.service} is open for walk-ins. No booking needed.`;
+      } else {
+        liveStatus.textContent = `Prototype demo: calling ${btn.dataset.service}. No real call was made.`;
+      }
     });
   });
 
